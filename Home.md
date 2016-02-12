@@ -1,3 +1,5 @@
+## Wiki under development. Brain storming and putting rough ideas into place, then refining.
+
 ## Overview
 This web framework breaks the web app into several logical segments:
 
