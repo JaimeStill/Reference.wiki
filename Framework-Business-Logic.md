@@ -52,10 +52,17 @@ Also, core framework utility logic can be defined in a single location. For inst
 
 ```csharp
 
+// Reference.Web.Infrastructure.Extensions.UtilityExtensions
 public static IOwinContext GetOwinContext(this HttpRequestMessage request)
 {
     var context = request.Properties["MS_HttpContext"] as HttpContextWrapper;
 
+    if (context != null)
+    {
+        return HttpContextBaseExtensions.GetOwinContext(context.Request);
+    }
+
+    return null;
 }
 
 ```
