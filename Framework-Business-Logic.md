@@ -26,7 +26,8 @@ View Model classes, such as SomeEntityModel above, can be created so that you ca
 
 ```csharp
 
-public static Task<List<EmployeeModel>> GetEmployeeReviewByDepartment(this AppDbContext context, int departmentId)
+public static Task<List<EmployeeModel>> GetEmployeeReviewByDepartment(
+    this AppDbContext context, int departmentId)
 {
     return Task.Run(() =>
     {
