@@ -23,6 +23,19 @@ public static class DemoExtensions
 
 ```
 
+Now, whenever this data needs to be retrieved, it is neatly defined in one place that only requires the current AppDbContext instance (which has been made available thanks to Owin Middleware):
+
+```csharp
+
+[Route("api/someDomain/getSomeEntities")]
+[HttpGet]
+public async Task<IEnumerable<SomeEntityModel>> GetSomeEntities()
+{
+    return await Context.GetSomeEntities();
+}
+
+```
+
 View Model classes, such as SomeEntityModel above, can be created so that you can provide features such as computed properties, view models that aggregate data from multiple tables, or just lighter weight versions of the entity model data being retrieved. Here is a more complex example:
 
 ```csharp
