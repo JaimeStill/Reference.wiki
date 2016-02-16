@@ -75,19 +75,22 @@ public class UserManager : IDisposable // Owin Middleware must implement IDispos
 
         var user = context.Authentication.User.Identity;
 
-        // see Reference.Web.Infrastructure.Extensions.IdentityExtensions.GetUserPrincipal(this IIdentity identity)
+        // see Reference.Web.Infrastructure.Extensions.IdentityExtensions
+        // .GetUserPrincipal(this IIdentity identity)
         manager.CurrentPrincipal = user.GetUserPrincipal().Result;
         
         if (manager.CurrentPrincipal != null)
         {
             using (AppDbContext Context = new AppDbContext())
             {
-                // see IdentityExtensions.GetAppUser(this UserPrincipal user, AppDbContext context)
+                // see IdentityExtensions
+                // .GetAppUser(this UserPrincipal user, AppDbContext context)
                 manager.CurrentUser = manager.CurrentPrincipal.GetAppUser(Context).Result;
 
                 if (manager.CurrentUser != null)
                 {
-                    manager.UserRoles = Context.AppUserRoles.Where(x => x.AppUserId == manager.CurrentUser.Id)
+                    manager.UserRoles = Context.AppUserRoles
+                        .Where(x => x.AppUserId == manager.CurrentUser.Id)
                         .Select(x => x.AppRole.Role).ToList();
                 }
             }
