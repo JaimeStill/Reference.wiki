@@ -38,7 +38,8 @@ public class Startup
 
 public class AppDbContext : DbContext
 {
-    // delegate Func<AppDbContext> executed by app.CreatePerOwinContext(AppDbContext.Create)
+    // Func<AppDbContext> delegate
+    // executed by app.CreatePerOwinContext(AppDbContext.Create)
     public static AppDbContext Create()
     {
         return new AppDbContext();
