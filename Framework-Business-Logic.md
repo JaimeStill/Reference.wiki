@@ -6,7 +6,8 @@ Common functionality and server-side business logic are encapsulated into extens
 
 public static class DemoExtensions
 {
-    public static Task<IEnumerable<SomeEntityModel>> GetSomeEntities(this AppDbContext context)
+    public static Task<IEnumerable<SomeEntityModel>> GetSomeEntities(
+        this AppDbContext context)
     {
         return Task.Run(() =>
         {
