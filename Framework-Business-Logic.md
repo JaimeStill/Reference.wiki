@@ -1,0 +1,47 @@
+## Encapsulating Business Logic
+
+Common functionality and server-side business logic are encapsulated into extension classes. For instance, Entity Framework transactions are defined in a static extension class per object. This way, the DbContext retrieved from the [Owin Context](https://github.com/JaimeStill/Reference/wiki/ASP.NET-MVC-Owin-Middleware) can be extended to call the interaction methods directly.
+
+```csharp
+
+public static class DemoExtensions
+{
+    public static Task<IEnumerable<SomeEntityModel>> GetSomeEntities(this AppDbContext context)
+    {
+        return Task.Run(() =>
+        {
+            return context.SomeEntities.Select(x => new SomeEntityModel
+            {
+                id = x.Id,
+                name = x.Name,
+                ...
+            }).AsEnumerable();
+        });
+    }
+}
+
+```
+
+View Model classes, such as SomeEntityModel above, can be created so that you can provide features such as computed properties, view models that aggregate data from multiple tables, or just lighter weight versions of the entity model data being retrieved. Here is a more complex example:
+
+```csharp
+
+public static Task<List<EmployeeModel>> GetEmployeeReviewByDepartment(this AppDbContext context, int departmentId)
+{
+    return Task.Run(() =>
+    {
+        return context.Employees.Include("Reviews").Include("Position")
+            .Where(x => x.DepartmentId == departmentId && x.Reviews.Count > 0)
+            .Select(x => new EmployeeReviewModel
+            {
+                id = x.Id,
+                name = x.Name,
+                position = x.Position.Name,
+                AverageRating = x.Reviews.Average(y => y.Rating),
+                MaxRating = x.Reviews.Max(y => y.Rating),
+                MinRating = x.Reviews.Min(y => y.Rating)
+            }).OrderByDescending(x => x.AverageRating).AsEnumerable();
+    });
+}
+
+```
