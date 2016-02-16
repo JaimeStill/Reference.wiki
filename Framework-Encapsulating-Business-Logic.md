@@ -52,10 +52,10 @@ public static Task<List<EmployeeModel>> GetEmployeeReviewByDepartment(
                 id = x.Id,
                 name = x.Name,
                 position = x.Position.Name,
-                AverageRating = x.Reviews.Average(y => y.Rating),
-                MaxRating = x.Reviews.Max(y => y.Rating),
-                MinRating = x.Reviews.Min(y => y.Rating)
-            }).OrderByDescending(x => x.AverageRating).AsEnumerable();
+                averageRating = x.Reviews.Average(y => y.Rating),
+                maxRating = x.Reviews.Max(y => y.Rating),
+                minRating = x.Reviews.Min(y => y.Rating)
+            }).OrderByDescending(x => x.averageRating).AsEnumerable();
     });
 }
 
