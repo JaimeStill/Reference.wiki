@@ -173,6 +173,31 @@ public class HomeController : Controller
     public UserManager Manager
     {
         get
+        {
+            return manager ?? HttpContext.GetOwinContext().Get<UserManager>();
+        }
+        private set
+        {
+            context = value;
+        }
+    }
+
+    public async Task<ActionResult> Index()
+    {
+        // AppDbContext from Owin Context
+        return View(await Context.GetIndexViewModel());
+    }
+
+    // Controller level Role Based Access using UserManager from Owin Context
+    protected override void OnAuthorization(AuthorizationContext filterContext)
+    {
+        base.OnAuthorization(filterContext);
+
+        if (!Manager.Authenticate("Administrator"))
+        {
+            filterContext.Result = new RedirectResult("/Error/UnauthorizedAccess");
+        }
+    }
 }
 
 ```
