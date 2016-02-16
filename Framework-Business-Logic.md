@@ -47,3 +47,15 @@ public static Task<List<EmployeeModel>> GetEmployeeReviewByDepartment(
 }
 
 ```
+
+Also, core framework utility logic can be defined in a single location. For instance, the GetOwinContext extension method for a WebAPI HttpRequestMessage.
+
+```csharp
+
+public static IOwinContext GetOwinContext(this HttpRequestMessage request)
+{
+    var context = request.Properties["MS_HttpContext"] as HttpContextWrapper;
+
+}
+
+```
