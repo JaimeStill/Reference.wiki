@@ -67,8 +67,8 @@ public class UserManager : IDisposable // Owin Middleware must implement IDispos
     public UserPrincipal CurrentPrincipal { get; set; }
     public List<string> UserRoles { get; set; }
 
-    // Func<IdentityFactoryOptions<UserManager>, IOwinContext, UserManager> delegate called by
-    // app.CreatePerOwinContext<UserManager>(UserManager.Create);
+    // Func<IdentityFactoryOptions<UserManager>, IOwinContext, UserManager> delegate 
+    // called by app.CreatePerOwinContext<UserManager>(UserManager.Create);
     public static UserManager Create(IdentityFactoryOptions<UserManager> options, 
         IOwinContext context)
     {
