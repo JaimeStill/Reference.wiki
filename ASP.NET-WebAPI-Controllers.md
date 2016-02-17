@@ -105,20 +105,29 @@ public class DemoApiController : ApiController
 
     [Route("api/demo/entity/updateEntity")]
     [HttpPost]
-    public Task UpdateEntity([FromBody]SomeEntity entity)
+    public async Task UpdateEntity([FromBody]SomeEntity entity)
     {
-
-
-    [Route("api/demo/entity/deleteEntity")]
-    [HttpPost]
-    public async Task DeleteEntity([FromBody]int id)
-    {
-        var entity = await Context.SomeEntities.FindAsync(id);
-        Context.SomeEntities.Remove(entity);
+        Context.Entry(entity).State = EntityState.Modified;
         await Context.SaveChangesAsync();
-    }    
+    }
 }
 
 ```
 
-Now, AJAX calls can be made to 
+Here is an example of the JSON data that might be returned by a call to the GetEntities method:
+
+```javascript
+
+// JSON expanded for better readability
+[
+{
+    id: 1,
+    name: "EntityOne"
+},
+{
+    id: 2,
+    name: "EntityTwo"
+}
+]
+
+```
