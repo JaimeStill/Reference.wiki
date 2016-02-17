@@ -114,7 +114,7 @@ public class DemoApiController : ApiController
 
 ```
 
-Here is an example of the JSON data that might be returned by a call to the GetEntities method:
+Reference the [demoSvc.js](https://github.com/JaimeStill/Reference/blob/master/Reference.Web/Scripts/app/demo/services/demoSvc.js) file to see how to make WebAPI calls using Angular's $http service. ++++Here is an example of the JSON data that might be returned by a call to the GetEntities method:
 
 ```javascript
 
