@@ -116,13 +116,13 @@ The following service will define several functions that make calls to a theoret
 
                 return deferred.promise;
             },
-            postSingleProperty = function (name) {
+            postSingleProperty = function (id) {
                 var deferred = $q.defer();
 
                 $http({
-                    url: '/api/demo/getObjectByName/name',
+                    url: '/api/demo/getObjectById',
                     method: 'POST',
-                    data: name // primitive string value
+                    data: id // primitive string value
                 }).then(function (data) {
                     deferred.resolve(data);
                 }).error(function (error) {
@@ -135,7 +135,7 @@ The following service will define several functions that make calls to a theoret
                 var deferred = $q.defer();
 
                 $http({
-                    url: '/api/demo/addObject',
+                    url: '/api/demo/addItem',
                     method: 'POST',
                     data: { name: name, description: description }
                 }).then(function (data) {
@@ -186,4 +186,116 @@ The following service will define several functions that make calls to a theoret
 }());
 
 ```
+
+#### getItems()
+
+This is one of the most simple WebAPI methods. This corresponds to a GET method on the WebAPI controller that retrieves some data, most commonly a collection of items from the database. Here is what the WebAPI controller method would look like:
+
+```csharp
+
+[Route("api/demo/getItems")]
+[HttpGet]
+public async Task<IEnumerable<ItemModel>> GetItems
+{
+    return await Context.GetItems();
+}
+
+```
+
+Calling the method from an Angular controller and assigning the result to the scope:
+
+```javascript
+
+(function () {
+    var someCtrl = function ($scope, apiSvc) {
+        apiSvc.getItems().then(function (data) {
+            $scope.model = data;
+        }).error(function (error) {
+            // alert the user that an error occurred
+        });
+    };
+
+    apiApp.controller('someCtrl', someCtrl);
+}());
+
+```
+
+#### getItemById(), postObject(), postSingleProperty(), and postSeveralProperties()
+
+These four examples are provided to demonstrate the different ways of sending data to WebAPI methods.
+
+**getItemById()** would send id as a string to the WebAPI controller using the **GET** method. id would be serialized into an int based on the following method signature:
+
+```csharp
+
+[Route("api/demo/getItemById/{id}")]
+[HttpGet]
+public async Task<ItemModel> GetItemById(int id)
+{
+    // As long as the id property provided can be parsed
+    // to an integer, the route will match
+}
+
+```
+
+**postObject()** would send a complex object in the body of the HTTP request to the WebAPI controller using the **POST** method. Assuming the object passed in has a **id**, **name**, and **description** property, the following code would demonstrate the WebAPI controller method associated with the function:
+
+```csharp
+
+public class ItemModel
+{
+    public int id { get; set; }
+    public string name { get; set; }
+    public string description { get; set; }
+}
+
+...
+
+[Route("api/demo/updateObject")]
+[HttpPost]
+public async Task UpdateObject([FromBody]ItemModel item)
+{
+    // update some object based on the item provided
+}
+
+```
+
+**postSingleProperty()** would send a primitive string object in the body of an HTTP request to the WebAPI controller using the **POST** method. The string would then be serialized into an integer when retrieved from the body in the argument of the following WebAPI controller method:
+
+```csharp
+
+[Route("api/demo/getObjectById")]
+[HttpPost]
+public async Task<ItemModel> GetObjectById([FromBody]int id)
+{
+    // retrieve and return the ItemModel
+}
+
+```
+
+**postSeveralProperties()** works similar to **postObject()**, except a single object may not be available to pass into the function, but rather multiple properties. In this case, an anonymous object is constructed in the data property of the $http object. In the WebAPI controller method, only the properties that can be serialized into the receiving class will be available to the object passed into the method argument:
+
+```csharp
+
+public class ItemModel
+{
+    public int id { get; set; }
+    public string name { get; set; }
+    public string description { get; set; }
+}
+
+...
+
+[Route("api/demo/addItem")]
+[HttpPost]
+public async Task AddItem([FromBody]ItemModel item)
+{
+    // Do something with the item
+}
+
+```
+
+In the above WebAPI controller method, only the **name** and **description** properties will have values because the anonymous object passed in the HTTP request only defines a name and description property. Both can serialize into a string, so they will be available on the object.
+
+#### putFileData()
 
