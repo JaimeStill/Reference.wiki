@@ -73,68 +73,75 @@ The following service will define several functions that make calls to a theoret
                 var deferred = $q.defer();
 
                 $http({
-                    url: '/api/demo/',
-                    method: ''
+                    url: '/api/demo/getItems',
+                    method: 'GET'
                 }).then(function (data) {
-
+                    deferred.resolve(data);
                 }).error(function (error) {
-
+                    deferred.reject(error);
                 });
 
                 return deferred.promise;
             },
-            getItemById = function () {
+            getItemById = function (id) {
                 var deferred = $q.defer();
 
                 $http({
-                    url: '/api/demo/',
-                    method: ''
+                    url: '/api/demo/getItem/id',
+                    method: 'GET'
                 }).then(function (data) {
-
+                    deferred.resolve(data);
                 }).error(function (error) {
-
+                    deferred.reject(error);
                 });
 
                 return deferred.promise;
             },
-            postObject = function () {
+            postObject = function (model) {
                 var deferred = $q.defer();
 
                 $http({
-                    url: '/api/demo/',
-                    method: ''
-                }).then(function (data) {
-
+                    url: '/api/demo/updateObject',
+                    method: 'POST',
+                    data: model // Complex JavaScript object
+                }).then(function () {
+                    // Not all WebAPI methods may return a value.
+                    // Calling resolve without passing in data
+                    // will alert the calling service that the
+                    // asynchronous function is complete
+                    deferred.resolve();
                 }).error(function (error) {
-
+                    deferred.reject(error);
                 });
 
                 return deferred.promise;
             },
-            postSingleProperty = function () {
+            postSingleProperty = function (name) {
                 var deferred = $q.defer();
 
                 $http({
-                    url: '/api/demo/',
-                    method: ''
+                    url: '/api/demo/getObjectByName/name',
+                    method: 'POST',
+                    data: name // primitive string value
                 }).then(function (data) {
-
+                    deferred.resolve(data);
                 }).error(function (error) {
-
+                    deferred.reject(error);
                 });
 
                 return deferred.promise;
             },
-            postSeveralProperties = function () {
+            postSeveralProperties = function (name, description) {
                 var deferred = $q.defer();
 
                 $http({
-                    url: '/api/demo/',
-                    method: ''
+                    url: '/api/demo/addObject',
+                    method: 'POST',
+                    data: { name: name, description: description }
                 }).then(function (data) {
-
+                    deferred.resolve(data);
                 }).error(function (error) {
-
+                    deferred.reject(error);
                 });
 
                 return deferred.promise;
@@ -144,17 +151,33 @@ The following service will define several functions that make calls to a theoret
 
                 $http({
                     url: '/api/demo/',
-                    method: ''
+                    method: 'PUT',
+                    headers: { 'Content-Type': undefined },
+                    data: { files: someFileSvc.files },
+                    transformRequest: function (data) {
+                        var formData = new FormData();
+
+                        for (var i = 0; i < data.files.length; i++) {
+                            formData.append("file" + i, data.files[i]);
+                        }
+
+                        return formData;
+                    }
                 }).then(function (data) {
-
+                    deferred.resolve(data);
                 }).error(function (error) {
-
+                    deferred.reject(error);
                 });
 
                 return deferred.promise;
             };
         return {
-
+            getItems: getItems,
+            getItemById: getItemById,
+            postObject: postObject,
+            postSingleProperty: postSingleProperty,
+            postSeveralProperties: postSeveralProperties,
+            putFileData: putFileData
         };
     };
 
@@ -163,3 +186,4 @@ The following service will define several functions that make calls to a theoret
 }());
 
 ```
+
