@@ -121,7 +121,7 @@ Here, the directive template lets us know that we need to bind to a **name** and
         return {
             restrict: 'EA', // Only element or attribute can be used
             replace: true,  // The directive element is replaced by template HTML
-            templateUrl: '/Content/templates/demo/some-directive.html,
+            templateUrl: '/Content/templates/demo/some-directive.html',
             scope: {}       // This directive uses an isolated scope
         };
     };
