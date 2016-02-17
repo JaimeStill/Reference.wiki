@@ -163,6 +163,8 @@ If the name and description properties are determined by user input, a controlle
 
 If the name and description are data retrieved from a model inside of a service, a controller can be created with the relevant service injected. The scope can then bind to the model on the service.
 
+```javascript
+
 (function () {
     var someDirectiveCtrl = function ($scope, someSvc) {
         $scope.model = someSvc.someModel;
@@ -184,6 +186,8 @@ If the name and description are data retrieved from a model inside of a service,
 
     angularApp.directive('someDirective', someDirective);
 }());
+
+```
 
 If the name and description are dependent on a value that is not known until the directive is rendered, the values can be placed directly on the scope attribute in the directive definition.
 
