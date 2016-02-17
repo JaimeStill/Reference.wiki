@@ -12,3 +12,4 @@
   * [File Upload](https://github.com/JaimeStill/Reference/wiki/ASP.NET-WebAPI-File-Upload)
 * AngularJS
   * [Conventions](https://github.com/JaimeStill/Reference/wiki/AngularJS-Conventions)
+  * [AngularJS WebAPI Service](https://github.com/JaimeStill/Reference/wiki/AngularJS-WebAPI-Service)
