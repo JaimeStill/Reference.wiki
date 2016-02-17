@@ -131,3 +131,5 @@ Here is an example of the JSON data that might be returned by a call to the GetE
 ]
 
 ```
+
+See [DemoApiController](https://github.com/JaimeStill/Reference/blob/master/Reference.Web/Controllers/DemoApiController.cs) for a more advanced demonstration.
