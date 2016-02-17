@@ -67,15 +67,99 @@ The following service will define several functions that make calls to a theoret
 ```javascript
 
 (function () {
-    var apiSvc = function ($http, $q) {
+    var apiSvc = function ($http, $q, someFileSvc) {
         var
             getItems = function () {
+                var deferred = $q.defer();
+
+                $http({
+                    url: '/api/demo/',
+                    method: ''
+                }).then(function (data) {
+
+                }).error(function (error) {
+
+                });
+
+                return deferred.promise;
             },
             getItemById = function () {
+                var deferred = $q.defer();
 
+                $http({
+                    url: '/api/demo/',
+                    method: ''
+                }).then(function (data) {
+
+                }).error(function (error) {
+
+                });
+
+                return deferred.promise;
+            },
+            postObject = function () {
+                var deferred = $q.defer();
+
+                $http({
+                    url: '/api/demo/',
+                    method: ''
+                }).then(function (data) {
+
+                }).error(function (error) {
+
+                });
+
+                return deferred.promise;
+            },
+            postSingleProperty = function () {
+                var deferred = $q.defer();
+
+                $http({
+                    url: '/api/demo/',
+                    method: ''
+                }).then(function (data) {
+
+                }).error(function (error) {
+
+                });
+
+                return deferred.promise;
+            },
+            postSeveralProperties = function () {
+                var deferred = $q.defer();
+
+                $http({
+                    url: '/api/demo/',
+                    method: ''
+                }).then(function (data) {
+
+                }).error(function (error) {
+
+                });
+
+                return deferred.promise;
+            },
+            putFileData = function () {
+                var deferred = $q.defer();
+
+                $http({
+                    url: '/api/demo/',
+                    method: ''
+                }).then(function (data) {
+
+                }).error(function (error) {
+
+                });
+
+                return deferred.promise;
+            };
+        return {
+
+        };
     };
 
-    apiSvc.$inject = ['$http', '$q'];
+    apiSvc.$inject = ['$http', '$q', 'someFileSvc'];
+    apiApp.factory('apiSvc', apiSvc);
 }());
 
 ```
