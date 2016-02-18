@@ -43,12 +43,12 @@ $scope.uploadOptions = {
 ```
 
 #### uploadOptions Properties
-* accept: the value bound to the accept attribute of **\<input type="file" /\>
+* accept: the value bound to the accept attribute of **\<input type="file" /\>**
 * fileSelectText: the value bound to the text value for the file select button
 * uploadText: the value bound to the text value for the upload button
 * upload: the function to execute when the upload button is clicked
 
-Due to the fact that the **\<input type="file" /\> HTML element cannot be styled, it is hidden and a proxy button is used in its place. Because of this, the following DOM manipulations need to be made:
+Due to the fact that the **\<input type="file" /\>** HTML element cannot be styled, it is hidden and a proxy button is used in its place. Because of this, the following DOM manipulations need to be made:
 * Cause the click event of the proxy button to raise the click event of the file input button
 * Update the file collection tracked by the uploadSvc when the file input element changes
 
