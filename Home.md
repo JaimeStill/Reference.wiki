@@ -1,6 +1,7 @@
-## Wiki under development. Brain storming and putting rough ideas into place, then refining.
-
 ## Overview
+
+![webframeworkdiagram](https://cloud.githubusercontent.com/assets/14102723/13157847/1ddd0c6a-d658-11e5-9623-f713f2633545.png)
+
 This web framework breaks the web app into several logical segments:
 
 > http:\\\domain.com\Controller\Action\Value
