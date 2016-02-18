@@ -14,3 +14,4 @@
 * AngularJS
   * [Conventions](https://github.com/JaimeStill/Reference/wiki/AngularJS-Conventions)
   * [AngularJS WebAPI Service](https://github.com/JaimeStill/Reference/wiki/AngularJS-WebAPI-Service)
+  * [Directive Link Function](https://github.com/JaimeStill/Reference/wiki/AngularJS-Directive-Link-Function)
