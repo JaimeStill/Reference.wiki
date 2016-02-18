@@ -225,3 +225,7 @@ link: function (scope, element) {
 * The directive then defines a renderChart function in the sharedScope object defined on the chartSvc.
   * If the lineChart is not undefined or null, destroy the previous chart rendered to the canvas context.
   * Set lineChart to a new line chart by providing the canvas context, the data from the chartData service model defined in chartSvc, and the lineChartOptions defined in the link function.
+
+##### Rendering Chart on Page Load
+
+In order for the chart to load appropriately whenever the page is loaded, the renderChart() function needs to be called from inside of a **[$timeout](https://docs.angularjs.org/api/ng/service/$timeout)** function to ensure the **$digest** cycle completes before you attempt to render the chart.
