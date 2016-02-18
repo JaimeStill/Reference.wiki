@@ -215,6 +215,7 @@ link: function (scope, element) {
         lineChart = new Chart(ctx).Line(chartSvc.chartData.data, lineChartOptions);
     };
 }
+```
 
 * The canvas is retrieved from the element object passed into the link function. 
 * The 2d context is then extracted from the canvas object and stored in the ctx object. 
