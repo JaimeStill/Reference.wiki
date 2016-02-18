@@ -299,3 +299,6 @@ In the above WebAPI controller method, only the **name** and **description** pro
 
 #### putFileData()
 
+This is the most complex type of request that will be made. The **headers** property specifies the content-type as **undefined** so that whenever the request is received by the server, it will check the contents of the request and determine the content-type it contains. The data property is set to an object with a files property that is assigned a value from some service that tracks the files that are being uploaded from an **\<input type="file" /\>** element. The transformRequest property is a function that receives the data object. It initializes a new HTML5 [FormData](https://developer.mozilla.org/en-US/docs/Web/API/FormData) object, iterates through all of the files stored in the the data object, appends them to the FormData object, then returns the FormData object when complete.
+
+The WebAPI implementation for receiving this request is outlined in [ASP.NET WebAPI File Upload](https://github.com/JaimeStill/Reference/wiki/ASP.NET-WebAPI-File-Upload).
