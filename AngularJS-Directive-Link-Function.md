@@ -107,7 +107,13 @@ updateChart = function (labels, datasets) {
 
 randomizeChart = function () {
     var
-        labels = ['sampleOne', 'sampleTwo', 'sampleThree', 'sampleFour', 'sampleFive'],
+        labels = [
+            'sampleOne', 
+            'sampleTwo', 
+            'sampleThree', 
+            'sampleFour', 
+            'sampleFive'
+        ],
         datasets = [],
         setLabels = [
             "setOne",
