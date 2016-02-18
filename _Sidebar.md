@@ -1,6 +1,8 @@
 * [Home](https://github.com/JaimeStill/Reference/wiki)
 * Framework
   * [Encapsulating Business Logic](https://github.com/JaimeStill/Reference/wiki/Framework-Encapsulating-Business-Logic)
+* Entity Framework
+  * [Code First Setup](https://github.com/JaimeStill/Reference/wiki/Entity-Framework-Code-First-Setup)
 * ASP.NET MVC
   * [Bundles](https://github.com/JaimeStill/Reference/wiki/ASP.NET-MVC-Bundles)
   * [Controllers](https://github.com/JaimeStill/Reference/wiki/ASP.NET-MVC-Controllers)
