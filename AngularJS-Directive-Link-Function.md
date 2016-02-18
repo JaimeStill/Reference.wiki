@@ -229,3 +229,13 @@ link: function (scope, element) {
 #### Rendering Chart on Page Load
 
 In order for the chart to load appropriately whenever the page is loaded, the renderChart() function needs to be called from inside of a **[$timeout](https://docs.angularjs.org/api/ng/service/$timeout)** function to ensure the **$digest** cycle completes before you attempt to render the chart.
+
+```javascript
+var someCtrl = function ($scope, $timeout, chartSvc) {
+    $timeout(function () {
+        chartSvc.sharedScope.renderChart();
+    });
+};
+
+demoApp.controller('someCtrl', someCtrl);
+```
