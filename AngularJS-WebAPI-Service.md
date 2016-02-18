@@ -150,7 +150,7 @@ The following service will define several functions that make calls to a theoret
                 var deferred = $q.defer();
 
                 $http({
-                    url: '/api/demo/',
+                    url: '/api/demo/uploadFiles',
                     method: 'PUT',
                     headers: { 'Content-Type': undefined },
                     data: { files: someFileSvc.files },
