@@ -148,5 +148,29 @@ public partial class Identity : DbMigration
 
         CreateTable(
             "dbo.AppUsers",
+            c => new
+                {
+                    Id = c.Int(nullable: false, identity: true),
+                    SamAccountName = c.String(nullable: false),
+                    UserPrincipalName = c.String(nullable: false),
+                    UserGuid = c.Guid(nullable: false),
+                })
+            .PrimaryKey(t => t.Id);
+    }
+
+    public override Down()
+    {
+        DropForeignKey("dbo.AppUserRoles", "AppUserId", "dbo.AppUsers");
+        DropForeignKey("dbo.AppUserRoles", "AppRoleId", "dbo.AppRoles");
+        DropIndex("dbo.AppUserRoles", new[] { "AppRoleId" });
+        DropIndex("dbo.AppUserRoles", new[] { "AppUserId" });
+        DropTable("dbo.AppUsers");
+        DropTable("dbo.AppUserRoles");
+        DropTable("dbo.AppRoles");
     }
 }
+```
+
+When the **Update-Database** command is executed and the database does not yet exist, Entity Framework will start at the first migration, execute the **Up()** method, then move to the next migration until complete. As each migration updates the database, a **dbo._MigrationHistory** table gets updated with the MigrationId (name of the migration file), ContextKey (fully qualified namespacing of the Configuration file, Reference.Data.Migrations.Configuration in this case), Model, and ProductVersion (version of EntityFramework being used at the time the migration is applied).
+
+When the **Update-Database** command is executed and the database already exists, Entity Framework will check to see the last migration that was applied, and execute any subsequent migrations that remain.
