@@ -87,7 +87,7 @@ The following service will define several functions that make calls to a theoret
                 var deferred = $q.defer();
 
                 $http({
-                    url: '/api/demo/getItem/id',
+                    url: '/api/demo/getItem/' + id,
                     method: 'GET'
                 }).then(function (data) {
                     deferred.resolve(data);
