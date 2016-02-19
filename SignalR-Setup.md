@@ -163,5 +163,3 @@ demoLayout SignalR server to client execution
     ...
 }());
 ```
-        
-```
