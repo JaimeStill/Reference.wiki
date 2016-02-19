@@ -34,6 +34,8 @@ public void Configuration(IAppBuilder app)
 
 SignalR Hubs stored in Hubs folder in Reference.Web
 
+### fileUpload SignalR Integration
+
 ```csharp
 public class FileHub : Hub
 {
@@ -75,4 +77,91 @@ public class FileHub : Hub
         getRecords();
     };
 }());
+```
+
+### lineChart SignalR Integration
+
+Class that represents a Line Chart dataset
+
+```csharp
+public class DataSetModel
+{
+    public string label { get; set; }
+    public string fillColor { get; set; }
+    public string strokeColor { get; set; }
+    public string pointColor { get; set; }
+    public string pointStrokeColor { get; set; }
+    public string pointHighlightFill { get; set; }
+    public string pointHighlightStroke { get; set; }
+    public int[] data { get; set; }
+}
+```
+
+Class that represents table sample data
+
+```csharp
+public class SampleDataModel
+{
+    public string name { get; set; }
+    public int setOne { get; set; }
+    public int setTwo { get; set; }
+    public int setThree { get; set; }
+}
+```
+
+SignalR ChartHub Class
+
+```csharp
+public class ChartHub : Hub
+{
+    public void Send(
+        string[] labels,
+        IEnumerable<DataSetModel> datasets,
+        IEnumerable<SampleDataModel> samples)
+    {
+        Clients.Others.updateChart(labels, datasets, samples);
+    }
+}
+```
+
+chartSvc SignalR client to server execution
+
+```javascript
+(function () {
+    var chartSvc = function () {
+        var
+            chartHub = $.connection.chartHub,
+            ...
+            randomizeChart = function () {
+                ...
+                $.connection.hub.start().done(function () {
+                    chartHub.server.send(labels, datasets, sampleData.samples);
+                });
+                ...
+            };
+            ...
+    };
+    ...
+}();
+```
+
+demoLayout SignalR server to client execution
+
+```javascript
+(function () {
+    var demoLayoutCtrl = function ($scope, $timeout, chartSvc) {
+        var chartHub = $.connection.chartHub;
+        ...
+        chartHub.client.updateChart = function (labels, datasets, samples) {
+            $scope.$apply(function () {
+                chartSvc.updateChart(labels, datasets);
+                chartSvc.updateSample(samples);
+            });
+        };
+        ...
+    };
+    ...
+}());
+```
+        
 ```
