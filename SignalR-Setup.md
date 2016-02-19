@@ -166,6 +166,8 @@ demoLayout SignalR server to client execution
 
 ### Establishing a SignalR Service Pattern
 
+#### Chart SignalR Service
+
 Rather than having SignalR code scattered throughout multiple services, it would be better to be able to isolate SignalR specific code to a single service. This will demonstrate re-writing the lineChart SignalR service functionality into its own service.
 
 ```javascript
@@ -243,3 +245,65 @@ var demoLayoutCtrl = function ($scope, $timeout, chartSvc, chartRt) {
 ```
 
 This is a little more code than the other implementation, but this is a small trade off for separating concerns and streamlining the maintainability of client side SignalR functionality.
+
+#### Upload SignalR Service
+
+```javascript
+(function () {
+    var uploadRt = function ($q) {
+        // Private
+        var
+            fileHub = $.connection.fileHub,
+            fileCallback = function () { };
+
+        fileHub.client.getRecords = function () {
+            fileCallback();
+        };
+
+        // Public
+        var
+            send = function () {
+                var deferred = $q.defer();
+
+                $.connection.hub.start().done(function () {
+                    fileHub.server.send().done(function () {
+                        deferred.resolve();
+                    });
+                });
+
+                return deferred.promise;
+            },
+            initializeClient = function (getRecords) {
+                fileCallback = getRecords;
+            };
+        return {
+            send: send,
+            initializeClient: initializeClient
+        };
+    };
+
+    uploadRt.$inject = ['$q'];
+    referenceApp.factory('uploadRt', uploadRt);
+}());
+```
+
+```javascript
+var uploadSvc = function ($http, $q, uploadRt, toastrSvc) {
+    var
+        ...
+        uploadFiles = function (url) {
+            ...
+            $http({
+                ...
+            }).success(function (data) {
+                ...
+```
+
+```javascript
+// demoSvc.js
+var demoSvc = function ($http, $q, uploadRt, toastrSvc) {
+    ...
+    uploadRt.initializeClient(getRecords);
+    ...
+};
+``` 
