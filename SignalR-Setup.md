@@ -1,3 +1,4 @@
+### Currently Editing
 ## [SignalR](http://www.asp.net/signalr)
 
 ```powershell
@@ -297,6 +298,17 @@ var uploadSvc = function ($http, $q, uploadRt, toastrSvc) {
                 ...
             }).success(function (data) {
                 ...
+                uploadRt.send().then(function () {
+                    toastrSvc.alertSuccess("fileHub.server.send");
+                });
+                ...
+            })...;
+            ...
+        };
+        ...
+    };
+    ...
+};
 ```
 
 ```javascript
