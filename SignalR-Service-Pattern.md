@@ -72,7 +72,7 @@ Given SignalR's promise based architecture, services wrapping SignalR functional
 }());
 ```
 
-Now that a convention has been defined, these patterns can be applied to the file upload and line chart components.
+This is a little more code than the other implementation, but this is a small trade off for separating concerns and streamlining the maintainability of client side SignalR functionality. Now that a convention has been defined, these patterns can be applied to the file upload and line chart components.
 
 ### Upload SignalR Service
 
@@ -169,6 +169,15 @@ var demoSvc = function ($http, $q, uploadRt, toastrSvc) {
 
 ### Chart SignalR Service
 
+In order to isolate the SignalR functionality for the line chart component, the following items are needed:
+* Server:
+  * chartSvc.updateChart
+  * chartSvc.updateSample
+* Client:
+  * $scope
+
+To do this, **chartCallback**, **sampleCallback**, and **clientScope** are created as private variables, and assigned via the **initializeServer(updateChart, updateSample)** and **initializeClient(scope)** functions. Also, a send function that receives the chart and sample data is defined that calls **ChartHub.Send**, which in turn passes the data to the client **updateChart** method. When **chartHub.client.updateChart** is executed, it wraps the execution of the callbacks into the client scopes **$apply** function to ensure that any affected bindings are updated.
+
 ```javascript
 // chartRt.js
 (function () {
@@ -242,5 +251,3 @@ var demoLayoutCtrl = function ($scope, $timeout, chartSvc, chartRt) {
     ...
 };
 ```
-
-This is a little more code than the other implementation, but this is a small trade off for separating concerns and streamlining the maintainability of client side SignalR functionality.
