@@ -19,4 +19,4 @@
   * [Directive Link Function](https://github.com/JaimeStill/Reference/wiki/AngularJS-Directive-Link-Function)
   * [Scope Events](https://github.com/JaimeStill/Reference/wiki/AngularJS-Scope-Events)
 * SignalR
-  * [SignalR Setup](https://github.com/JaimeStill/Reference/wiki/SignalR-Setup)
+  * [SignalR Setup and Conventions](https://github.com/JaimeStill/Reference/wiki/SignalR-Setup)
