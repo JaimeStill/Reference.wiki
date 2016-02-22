@@ -1,4 +1,3 @@
-### Currently Editing
 ## [SignalR](http://www.asp.net/signalr)
 
 ### Overview
