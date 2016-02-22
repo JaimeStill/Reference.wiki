@@ -1,5 +1,3 @@
-### Currently Editing
-
 ## Establishing a SignalR Service Pattern
 
 Rather than having SignalR code scattered throughout multiple services, it would be better to be able to isolate SignalR specific code to a single service. This will demonstrate re-writing the file upload and line chart SignalR functionality into Angular services. 
