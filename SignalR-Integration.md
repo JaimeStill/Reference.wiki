@@ -12,9 +12,9 @@ The following sections will walk through integrating SignalR to enable real time
 For this component, every time files are added or removed from the application, this change should be replicated across all currently connected client sessions. Here are the answers to the questions posed above:
 * The files that are uploaded to the application
 * When files are uploaded or deleted from the upload service
-* Connected clients need to execute the getRecords function defined on the demo service
+* Connected clients need to execute the **getRecords** function defined on the demo service
 
-FileHub SignalR class is defined in the Hubs folder at the web project root.
+The **FileHub** SignalR class is defined in the Hubs folder at the web project root.
 
 ```csharp
 public class FileHub : Hub
@@ -25,9 +25,9 @@ public class FileHub : Hub
     }
 }
 ```
-In the uploadFiles function of the uploadSvc, if the Web API call is successful, the Send method on the FileHub is called. 
+In **uploadSvc.uploadFiles**, if the Web API call is successful, **FileHub.Send** is called. 
 
-In the deleteRecord function of the demoSvc, if the Web API call is successful, the Send method on the FileHub is called.
+In **demoSvc.deleteRecord**, if the Web API call is successful, **FileHub.Send** is called.
 
 ```javascript
 // uploadSvc.js
@@ -71,7 +71,7 @@ In the deleteRecord function of the demoSvc, if the Web API call is successful, 
 }());
 ```
 
-The SignalR getRecords function is defined in the demoSvc and calls the demoSvc.getRecords() function when executed.
+The SignalR client **getRecords** function is defined in the demoSvc and calls the **demoSvc.getRecords** when executed.
 
 ```javascript
 // demoSvc.js
