@@ -87,7 +87,9 @@ The SignalR getRecords function is defined in the demoSvc and calls the demoSvc.
 
 ### lineChart SignalR Integration
 
-Class that represents a Line Chart dataset
+Integrating SignalR into the line chart component is a bit more complicated because it involves serializing data between the client (JSON) and the server (CLR objects). This means that classes that represent the JSON models being passed between the client and server need to be created to enable serialization.
+
+Class that represents a Line Chart dataset:
 
 ```csharp
 public class DataSetModel
@@ -103,7 +105,7 @@ public class DataSetModel
 }
 ```
 
-Class that represents table sample data
+Class that represents table sample data: 
 
 ```csharp
 public class SampleDataModel
@@ -115,7 +117,7 @@ public class SampleDataModel
 }
 ```
 
-SignalR ChartHub Class
+The SignalR ChartHub class needs to update the state of the line chart as well as the table that documents the visual chart data. This means the labels, datasets, and sample data need to be passed to the Hub so that this data can then be passed to all of the other connected clients. In this case, **Clients.Others** can be used instead of **Clients.All** so that the client that initiated the update does not unnecessarily update its chart again.
 
 ```csharp
 public class ChartHub : Hub
@@ -130,7 +132,7 @@ public class ChartHub : Hub
 }
 ```
 
-chartSvc SignalR client to server execution
+In **chartSvc.randomizeChart**, after the chart data has been initialized, the **chartHub.server.send** function can be called to alert any connected clients that the chart has been updated.
 
 ```javascript
 (function () {
@@ -151,7 +153,7 @@ chartSvc SignalR client to server execution
 }();
 ```
 
-demoLayout SignalR server to client execution
+In the **demoLayoutCtrl**, the **chartHub.client.updateChart** function is defined to update both the chart and table data when executed.
 
 ```javascript
 (function () {
