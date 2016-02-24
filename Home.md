@@ -1,6 +1,6 @@
 ## Overview
 
-[webframeworkdiagram](https://cloud.githubusercontent.com/assets/14102723/13229964/5dbce56e-d971-11e5-9330-54d40ed0786c.png)
+![webframeworkdiagram](https://cloud.githubusercontent.com/assets/14102723/13229964/5dbce56e-d971-11e5-9330-54d40ed0786c.png)
 
 This web framework breaks the web app into several logical segments:
 
