@@ -292,7 +292,7 @@ The GetRedirectUrl extension method is defined in the UtilityExtensions static c
 public static Uri GetRedirectUrl(this HttpActionContext actionContext, string redirect, string protocol = "http://")
 {
     var authority = actionContext.Request.RequestUri.Authority;
-    return new Uri(transport + authority + redirect);
+    return new Uri(protocol + authority + redirect);
 }
 ```
 
