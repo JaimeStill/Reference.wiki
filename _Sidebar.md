@@ -1,21 +1,21 @@
-### [Home](https://github.com/JaimeStill/Reference/wiki)
+#### [Home](https://github.com/JaimeStill/Reference/wiki)
 
 <hr />
 
-### Framework
+#### Framework
 
 * [Encapsulating Business Logic](https://github.com/JaimeStill/Reference/wiki/Framework-Encapsulating-Business-Logic)
 * [Hybrid Authentication](https://github.com/JaimeStill/Reference/wiki/Framework-Hybrid-Authentication)
 
 <hr />
 
-### Entity Framework
+#### Entity Framework
 
 * [Code First Setup](https://github.com/JaimeStill/Reference/wiki/Entity-Framework-Code-First-Setup)
 
 <hr />
 
-### ASP.NET MVC
+#### ASP.NET MVC
 
 * [Bundles](https://github.com/JaimeStill/Reference/wiki/ASP.NET-MVC-Bundles)
 * [Controllers](https://github.com/JaimeStill/Reference/wiki/ASP.NET-MVC-Controllers)
@@ -25,7 +25,7 @@
 
 <hr />
 
-### ASP.NET Web API
+#### ASP.NET Web API
 
 * [Controllers](https://github.com/JaimeStill/Reference/wiki/ASP.NET-WebAPI-Controllers)
 * [Attribute Routing](https://github.com/JaimeStill/Reference/wiki/ASP.NET-WebAPI-Attribute-Routing)
@@ -33,7 +33,7 @@
 
 <hr />
 
-### AngularJS
+#### AngularJS
 
 * [Conventions](https://github.com/JaimeStill/Reference/wiki/AngularJS-Conventions)
 * [AngularJS WebAPI Service](https://github.com/JaimeStill/Reference/wiki/AngularJS-WebAPI-Service)
@@ -42,7 +42,7 @@
 
 <hr />
 
-### SignalR
+#### SignalR
 * [Setup and Conventions](https://github.com/JaimeStill/Reference/wiki/SignalR-Setup)
 * [Integration](https://github.com/JaimeStill/Reference/wiki/SignalR-Integration)
 * [Service Pattern](https://github.com/JaimeStill/Reference/wiki/SignalR-Service-Pattern)
