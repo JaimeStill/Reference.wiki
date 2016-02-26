@@ -1,6 +1,7 @@
 * [Home](https://github.com/JaimeStill/Reference/wiki)
 * Framework
   * [Encapsulating Business Logic](https://github.com/JaimeStill/Reference/wiki/Framework-Encapsulating-Business-Logic)
+  * [Hybrid Authentication](https://github.com/JaimeStill/Reference/wiki/Framework-Hybrid-Authentication)
 * Entity Framework
   * [Code First Setup](https://github.com/JaimeStill/Reference/wiki/Entity-Framework-Code-First-Setup)
 * ASP.NET MVC
