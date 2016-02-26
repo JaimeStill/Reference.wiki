@@ -130,7 +130,8 @@ public class UserManager : IDisposable
         {
             using (AppDbContext Context = new AppDbContext())
             {
-                manager.CurrentUser = manager.CurrentPrincipal.GetAppUser(Context).Result;
+                manager.CurrentUser = manager.CurrentPrincipal
+                    .GetAppUser(Context).Result;
 
                 if (manager.CurrentUser != null)
                 {
