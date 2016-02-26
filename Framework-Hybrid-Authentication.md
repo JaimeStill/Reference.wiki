@@ -119,7 +119,8 @@ public class UserManager : IDisposable
     public UserPrincipal CurrentPrincipal { get; set; }
     public List<string> UserRoles { get; set; }
 
-    public static UserManager Create(IdentityFactoryOptions<UserManager> options, IOwinContext context)
+    public static UserManager Create(IdentityFactoryOptions<UserManager> options, 
+        IOwinContext context)
     {
         var manager = new UserManager();
 
