@@ -126,9 +126,9 @@ public class UserManager : IDisposable // Owin Middleware must implement IDispos
                 return false;
             }
 
-            foreach (string role in UserRoles)
+            foreach (string role in roles)
             {
-                if (roles.Contains(role))
+                if (UserRoles.Contains(role.Trim()))
                 {
                     return true;
                 }
