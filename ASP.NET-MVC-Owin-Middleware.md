@@ -102,7 +102,7 @@ public class UserManager : IDisposable // Owin Middleware must implement IDispos
         return manager;
     }
 
-    public bool Authenticate(params string[] roles)
+    public bool Authorize(params string[] roles)
     {
         try
         {
