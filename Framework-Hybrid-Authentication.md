@@ -304,3 +304,17 @@ public class SomeApiController : ApiController
     [HttpGet]
     public async Task<IEnumerable<SomeObject>> GetObjects()
     {
+        return await Context.GetSomeObjects();
+    }
+
+    [AuthorizeApi(Roles="Admin")]
+    [Route("api/home/deleteObject/{id}")]
+    [HttpGet]
+    public async Task<bool> DeleteObject(int id)
+    {
+        return await Context.DeleteObject(id);
+    }
+}
+```
+
+In the above example, users assigned to either Admin or Management roles have access to the Web API controller. Both can call the GetObjects method. However, only users assigned to the Admin role have access to the DeleteObject method.
