@@ -1,5 +1,3 @@
-### Currently Editing
-
 ## Hybrid Authentication
 
 In this framework, Windows authentication is used as to identify who is authenticated to the domain through IIS. Once the current authenticated user has been established, authorization can be managed through a custom database schema similar to Forms Authentication. To do this, the following infrastructure needs to be in place:
