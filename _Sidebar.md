@@ -43,6 +43,6 @@
 <hr />
 
 #### SignalR
-* [Setup and Conventions](https://github.com/JaimeStill/Reference/wiki/SignalR-Setup)
+* [Setup and Conventions](https://github.com/JaimeStill/Reference/wiki/SignalR-Setup-and-Conventions)
 * [Integration](https://github.com/JaimeStill/Reference/wiki/SignalR-Integration)
 * [Service Pattern](https://github.com/JaimeStill/Reference/wiki/SignalR-Service-Pattern)
