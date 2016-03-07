@@ -14,6 +14,57 @@ app.MapSignalR();
 app.MapSignalR("/realtime", new HubConfiguration());
 ```
 
+#### IUserProvider
+
+SignalR interface for determining the name of the user. 
+
+Default Implementation:
+
+```csharp
+public class PrincipalUserIdProvider : IUserIdProvider
+{
+    public string GetUserId(IRequest request)
+    {
+        if (request == null)
+            throw new ArgumentNullException("request");
+        if (request.User != null && request.User.Identity != null)
+            return request.User.Identity.Name;
+        else
+            return (string)null;
+    }
+}
+```
+
+Custom Cookie Provider:
+
+```csharp
+public class CookieUserIdProvider : IUserIdProvider
+{
+    public string GetUserId(IRequest request)
+    {
+        if (request == null)
+            throw new ArgumentNullException("request");
+        
+        Cookie cookie;
+        if (request.Cookies.TryGetValue("username", out cookie))
+        {
+            return cookie.Value;
+        }
+        else
+        {
+            return (string)null;
+        }
+    }
+}
+```
+
+Registering Custom IUserIdProvider:
+
+```csharp
+// Startup.cs Configuration or custom SignalR configuration class
+GlobalHost.DependencyResolver.Register(typeof(IUserProvider), () => new CookiesUserIdProvider());
+```
+
 ### Server-Side Class Definition
 
 When a client needs to send data to a Hub, it invokes one of its methods and supplies it the required parameters. There is not a single point for receiving information on the server side. As many methods as are needed can be implemented, each acting as a possible point of entry and implementation of processing logic.
@@ -119,6 +170,38 @@ Dynamic objects available to Clients for sending messages to recipients:
 **Clients.User(userName)**: Send to all clients that are authenticated in the system as the name specified by userName.
 
 Note that a client is equivalent to a connection and has a unique identifier, whereas a user can have several active connections, each with a different identifier.
+
+#### State Maintenance
+
+Clients automatically include state information in the calls they make to the methods of a hub. This information consists of a key-value dictionary that contains data that might be of use to either end.
+
+These values are defined on the client side via the state property of the hub proxy:
+
+```javascript
+hubProxy.state.someString = "String from client";
+```
+
+These value are accessed on the server side via the Caller property of the Clients hub property:
+
+```csharp
+var clientString = Clients.Caller.someString; // String from client
+```
+
+Data transformations performed on values at the server, that were originally sent from the client, will be returned to the client in a modified state. For instance, if an integer is incremented on the server, the property will reflect the updated value on the client.
+
+#### Hub Request Context
+
+To access context data, the Hub class defines a Context property, of type HubCallerContext.
+
+Properties:
+* ConnectionId - Id of the calling client.
+* Headers - Gets the request headers.
+* QueryString - Gets the querystring for the request.
+* Request - Gets the Microsoft.AspNet.SignalR.IRequest for the current HTTP request.
+* RequestCookies - Gets the cookies for the request.
+* User - Gets the System.Security.Principal.IPrincipal for the request.
+
+
 
 ### Client-Side Service Definition
 
