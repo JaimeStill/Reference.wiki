@@ -1,34 +1,6 @@
-## Persistent Connections
+## [Persistent Connections](https://github.com/SignalR/SignalR/wiki/PersistentConnection)
 
-### Startup Configuration
 
-```csharp
-// Identifies the endpoint where the clients must be
-// connected to consume services
-app.MapSignalR<EchoConnection>("/realtime/echo");
-```
-
-#### Offload SignalR Configurations to a Class File
-
-```csharp
-// Startup.cs
-public class Startup
-{
-    public void Configuration(IAppBuilder app)
-    {
-        SignalRConfig.Setup(app);
-    }
-}
-
-// SignalRConfig.cs
-public class SignalRConfig
-{
-    public static void Setup(IAppBuilder app)
-    {
-        app.MapSignalR<EchoConnection>("/realtime/echo");
-    }
-}
-```
 
 ### Server-Side Class Definition
 
@@ -40,6 +12,17 @@ public class EchoConnection : PersistentConnection
 
     protected override Task OnConnected(IRequest request, string connectionId)
     {
+        // Additional data can be retrieved from the request
+        string user = request.User.Identity.Name;
+
+        // Access data from a cookie
+        Cookie cookie;
+        var username = request.Cookies.TryGetValue("username", out cookie)
+                       ? cookie.Value : connectionId;
+
+        // Access data from the query string
+        var name = request.QueryString["username"] ?? connectionId;
+
         Interlocked.Increment(ref connections);
         Debug.WriteLine("Connections: " + connections);
         return base.OnConnected(request, connectionId);
@@ -114,6 +97,8 @@ public class EchoConnection : PersistentConnection
 
 ### Client-Side Service Definition
 
+> For full list of connection events: [SignalR JS Client](https://github.com/SignalR/SignalR/wiki/SignalR-JS-client)
+
 ```javascript
 var connection = $.connection("/realtime/echo");
 // This call is asynchronous
@@ -124,10 +109,49 @@ connection.start(function () {
     connection.send(/*something*/);
 });
 
+// Detect errors on the connection
+connection.error(function (err) {
+    alert("Error: " + err.message);
+});
+
+// Store data in a cookie
+var username = prompt("Username:");
+document.cookie = "username=" + username;
+
+// Store data in the query string
+// SignalR client allows an additional parameter to be specified
+// at the point at which the connection is defined.
+// Key-Value mappings can be added, either in the form
+// of a string, or an object.
+var name = prompt("Username:");
+var conn = $.connection("/realtime/echo", "username=" + name);
+// or
+var conn = $.connection("/realtime/echo", { username: name });
+
 // Promise pattern available as well
 connection.start().done(function () {
     connection.send(/*something*/);
 }).fail(function () {
     alert("Error");
 });
+
+// Receive messages from the server
+connection.received(function (msg) {
+    // Do something with msg
+});
+
+// Close the connection
+connection.Stop();
+
+// Perform action when connection is detected to be slow or unstable
+connection.connectionSlow(fn);
+
+// Invoked when state of the connection changes
+connection.stateChanged(fn);
+
+// When a client reconnects after connection has been closed due to timeout or other cause
+connection.reconnected(fn);
+
+// Get identifier
+var connectionId = connection.id;
 ```
