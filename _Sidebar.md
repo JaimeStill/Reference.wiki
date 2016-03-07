@@ -43,6 +43,7 @@
 <hr />
 
 #### SignalR
+* [Acknowledgments](https://github.com/JaimeStill/Reference/wiki/SignalR-Framework-Reference-Acknowledgments)
 * [Configuration](https://github.com/JaimeStill/Reference/wiki/SignalR-Framework-Reference-Configuration)
 * [Persistent Connections](https://github.com/JaimeStill/Reference/wiki/SignalR-Framework-Reference-Persistent-Connections)
 * [Hubs](https://github.com/JaimeStill/Reference/wiki/SignalR-Framework-Reference-Hubs)
