@@ -46,9 +46,16 @@
 // SignalR Configuration Parameters
 GlobalHost.Configuration.DisconnectTimeout = TimeSpan.FromSeconds(30);
 
-// Identifies the endpoint where the clients must be
-// connected to consume services
+// Identifies the persistent connection endpoint 
+// where the clients must be connected to consume services
 app.MapSignalR<EchoConnection>("/realtime/echo");
+
+// Map the access to hubs url at default "/signalr"
+app.MapSignalR();
+
+// Map access to hubs at modified URL with
+// alternate configuration details
+app.MapSignalR("/realtime", new HubConfiguration());
 ```
 
 #### Offload SignalR Configurations to a Class File
