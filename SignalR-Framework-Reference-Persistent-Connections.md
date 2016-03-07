@@ -1,6 +1,11 @@
 ## [Persistent Connections](https://github.com/SignalR/SignalR/wiki/PersistentConnection)
 
+### [Configuration](https://github.com/JaimeStill/Reference/wiki/SignalR-Framework-Reference-Configuration)
 
+```csharp
+// Startup.cs or SignalR configuration class
+app.MapSignalR<EchoConnection>("/realtime/echo");
+```
 
 ### Server-Side Class Definition
 
