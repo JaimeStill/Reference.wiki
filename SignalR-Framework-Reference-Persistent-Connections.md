@@ -154,7 +154,8 @@ connection.connectionSlow(fn);
 // Invoked when state of the connection changes
 connection.stateChanged(fn);
 
-// When a client reconnects after connection has been closed due to timeout or other cause
+// When a client reconnects after connection has 
+// been closed due to timeout or other cause
 connection.reconnected(fn);
 
 // Get identifier
