@@ -201,7 +201,13 @@ Properties:
 * RequestCookies - Gets the cookies for the request.
 * User - Gets the System.Security.Principal.IPrincipal for the request.
 
+#### Hub Connection Events
 
+The following events are defined as virtual Tasks on the base Hub class, which can be overridden to allow functionality to be executed when the events occur:
+
+* OnConnected() - Executes when a client connects to the hub.
+* OnDisconnected(bool stopCalled) - Called when a connection disconnects from the hub gracefully or due to a timeout.
+* OnReconnected() - Called when the connection reconnects to this hub instance.
 
 ### Client-Side Service Definition
 
