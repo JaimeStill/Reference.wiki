@@ -1,3 +1,5 @@
+### Currently Editing
+
 ## [Hubs](http://www.asp.net/signalr/overview/guide-to-the-api)
 
 ### [Configuration](https://github.com/JaimeStill/Reference/wiki/SignalR-Framework-Reference-Configuration)
@@ -22,7 +24,10 @@ When a client needs to send data to a Hub, it invokes one of its methods and sup
 [HubName("EchoService")]
 public class EchoHub : Hub
 {
-    public void Broadcast(string text) { ... }
+    public void Broadcast(string text) 
+    {
+        Clients.All.receiveMessage(text);
+    }
 
     // Optionally override method reference name in
     // the JavaScript hub proxy
@@ -39,8 +44,81 @@ public class EchoHub : Hub
     // Invalid overload
     public Task Send(string message, string target) { ... }
     public Task Send(string message, MessageType type) { ... }
+
+    // Directly return any type to the client that made the call
+    public int Sum(int a, int b)
+    {
+        return a + b;
+    }
+
+    // Asynchronous method simulating a process too
+    // costly and depends on external factors
+    public Task<int> Sum(int a, int b)
+    {
+        return Task.Run(() =>
+        {
+            Thread.Sleep(5000);
+            return a + b;
+        });
+    }
+
+    // async / await pattern
+    public async Task<int> Sum(int a, int b, int c)
+    {
+        var partial = await DoSum(a, b);
+        return await DoSum(partial, c);
+    }    
 }
 ```
+
+#### Clients Hub Property
+
+Clients offers a wide variety of tools to determine the recipients of a message and invoke functions in a simple way thanks to the flexibility provided by .NET dynamic types. The objects defined in Clients represent dynamic objects that can be used to directly code the call to the function that should be executed on the relevant clients associated with the dynamic object.
+
+At the server, all invokations to methods made on the dynamic object are captured and, following the **[command pattern](https://en.wikipedia.org/wiki/Command_pattern)**, their specifications are entered into a data packet, which is what is really sent to the clients. When the information reaches the other end, the data will be interpreted to execute whatever logic has been implemented.
+
+Example structure sent from server to client:
+
+```javascript
+{
+    "C": "d-B,2|F,2|G,3|H,0",
+    "M": [
+        {
+            "H": "EchoHub",
+            "M": "receiveMessage",
+            "A": ["Some message sent to people"]
+        }
+    ]
+}
+```
+
+No checks are performed at the server on the name of the method or the validity of its signature, parameters, or types. There would be no way to do so, because they are physically separated. The call specification will simply be packaged; if a mistake is made, no error will be generated. The packet will be sent to the recipients, but they will not know how to interpret it.
+
+Dynamic objects available to Clients for sending messages to recipients:
+
+**Clients.All**: Send to all clients connected to the hub, including the sender.
+
+**Clients.AllExcept(connections)**: Send to all but the clients specified by connectionIds in the connections string array argument.
+
+**Clients.Caller**: Send only to the client that made the call to the currently executed Hub method.
+
+**Clients.Client(connectionId)**: Send only to the client connectionId specified by the string argument.
+
+**Clients.Clients(connectionIds)**: Send only to the client connectionIds specified by the string array argument.
+
+**Clients.Others**: Send to all but the client that made the call to the currently executed Hub method.
+
+**Clients.Group(groupName, excludeConnectionIds)**: Send to the group specified by groupName. Optionally exclude any client connectionIds specified by the excludeConnectionIds string array.
+
+**Clients.Groups(groupNames, excludeConnectionIds): Send to all of the groups specified by the groupNames string array. Optionally exclude any client connectionIds specified by the excludeConnectionIds string array.
+
+**Clients.OthersInGroup(groupName)**: Send to all clients in the group specified by groupName, except the client that made the call to the currently executed Hub method.
+
+**Clients.OthersInGroups(groupNames)**: Send to all groups specified by the groupNames array, except the client that made the call to the currently executed Hub method.
+
+**Clients.User(userName)**: Send to all clients that are authenticated in the system as the name specified by userName.
+
+Note that a client is equivalent to a connection and has a unique identifier, whereas a user can have several active connections, each with a different identifier.
 
 ### Client-Side Service Definition
 
