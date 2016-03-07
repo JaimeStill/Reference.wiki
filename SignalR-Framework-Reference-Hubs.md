@@ -210,6 +210,22 @@ The following events are defined as virtual Tasks on the base Hub class, which c
 * OnDisconnected(bool stopCalled) - Called when a connection disconnects from the hub gracefully or due to a timeout.
 * OnReconnected() - Called when the connection reconnects to this hub instance.
 
+#### Group Management
+
+The same caveats for Groups that apply to **[Persistent Connections](https://github.com/JaimeStill/Reference/wiki/SignalR-Framework-Reference-Persistent-Connections)** also apply to Hubs.
+
+```csharp
+public Task Join(string groupName)
+{
+    return Groups.Add(Context.ConnectionId, groupName);
+}
+
+public Task Leave(string groupName)
+{
+    return Groups.Remove(Context.ConnectionId, groupName);
+}
+```
+
 ### Client-Side Service Definition
 
 ```javascript
