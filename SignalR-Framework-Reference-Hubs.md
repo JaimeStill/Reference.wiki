@@ -62,7 +62,8 @@ Registering Custom IUserIdProvider:
 
 ```csharp
 // Startup.cs Configuration or custom SignalR configuration class
-GlobalHost.DependencyResolver.Register(typeof(IUserProvider), () => new CookiesUserIdProvider());
+GlobalHost.DependencyResolver.Register(typeof(IUserProvider), 
+    () => new CookiesUserIdProvider());
 ```
 
 ### Server-Side Class Definition
