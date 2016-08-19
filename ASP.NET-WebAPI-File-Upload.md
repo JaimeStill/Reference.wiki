@@ -48,7 +48,7 @@ Next, an extension method is created for the HttpContent object that reads the F
 public static async Task<FileNameMultipartFormDataStreamProvider> GetMultipartFormData(
     this HttpContent content, string path)
 {
-    if (!content.IsNultipartContent())
+    if (!content.IsMimeMultipartContent())
     {
         throw new HttpResponseException(HttpStatusCode.UnsupportedMediaType);
     }
